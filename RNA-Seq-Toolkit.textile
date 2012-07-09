@@ -1,0 +1,3 @@
+h1. Welcome to the RNA-Seq-Toolkit wiki!
+
+p. More information about dependencies and usage can be found at the "supporting page":http://ircf.rnet.missouri.edu:8000/tech/illumina/dna_sequencing/rnaseq/tophat_pipeline/dependencies at the MU Informatics Research Core Facility.

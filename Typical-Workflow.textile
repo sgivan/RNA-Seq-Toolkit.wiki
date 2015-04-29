@@ -1,7 +1,5 @@
 h1. Typical RNA-Seq-Toolkit Workflow
 
-{{toc}}
-
 h2. Single-End RNA-Seq Data
 
 h3. Create link to Directory Containing Reference Sequence and Filter

@@ -1,0 +1,15 @@
+h1. Typical RNA-Seq-Toolkit Workflow
+
+{{toc}}
+
+h2. Single-End RNA-Seq Data
+
+h3. Create link to Directory Containing Reference Sequence and Filter
+
+p. The link should be named "index".
+
+h3. Create Directories for Each Sample
+
+p. Within each directory:
+
+# create a file or symbolic link named set1.fq that contains the input RNA-Seq data

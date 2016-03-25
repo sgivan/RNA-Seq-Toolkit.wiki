@@ -16,9 +16,19 @@ h3. The Index Directory
 
 p. Put refseq.fa and filter.fa into a directory called "index". Use bowtie-build to create a bowtie1 index of filter.fa named filter: <code>bowtie-build filter filter.fa</code> . Use bowtie2-build to create a bowtie2 index of refseq.fa named refseq: <code>bowtie2-build refseq refseq.fa</code> .
 
-p. Create a symbolic link named "index" to the directory containing the reference sequence and the "filter" sequence.
+p. Remember the location of the index directory, you will need its path later.
 
-h2. Create Directories for Each Sample
+h2. The Working Directory
+
+p. Create a directory that will be your working directory. For this example, we'll call it "RNASeqDir". Change to that directory: <code>cd RNASeqDir</code> .
+
+p. Create a symbolic link to the index directory: <code>ln -s /path/to/index index</code>.
+
+p. Create a separate directory for each RNA-Seq sample. For example, if you have three samples: <code>mkdir S1 S2 S3</code> .
+
+p. Within each sample directory (<code>cd S1</code>), place a copy of your raw sequence data file and name it <code>set1_00.fq</code> . If you are working with paired-end data, your second file should be called <code>set2_00.fq</code> . Create symbolic links to each data file: <code>ln -s set1_00.fq set1.fq; ln -s set2_00.fq set2.fq</code> .
+
+p. Now, in this example, you should have three sample directories. Within each sample directory you should have at least one file or symbolic link called <code>set1.fq</code> (and <code>set2.fq</code> for paired-end data).
 
 p. Within each directory, create a file or symbolic link named set1.fq that contains the input RNA-Seq dataset.
 

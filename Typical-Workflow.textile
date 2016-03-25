@@ -2,7 +2,7 @@ h1. Typical RNA-Seq-Toolkit Workflow
 
 h2. Prelude
 
-p. Before you begin, make sure "bowtie":http://bowtie-bio.sourceforge.net/index.shtml, "bowtie2":http://bowtie-bio.sourceforge.net/bowtie2/index.shtml, "tophat":http://ccb.jhu.edu/software/tophat/index.shtml and "samtools":http://www.htslib.org/ are in your path. An easy way to see if @bowtie2@ is in your path is to run the command: @which bowtie@. Additionally, if you will be trimming adapter sequences from your reads, make sure "cutadapt":https://cutadapt.readthedocs.org/en/stable/ is in your path.
+p. Before you begin, make sure "bowtie":http://bowtie-bio.sourceforge.net/index.shtml, "bowtie2":http://bowtie-bio.sourceforge.net/bowtie2/index.shtml, "tophat":http://ccb.jhu.edu/software/tophat/index.shtml and "samtools":http://www.htslib.org/ are in your path. An easy way to see if @bowtie2@ is in your path is to run the command: @which bowtie@. Additionally, if you will be trimming adapter sequences from your reads, make sure "cutadapt":https://cutadapt.readthedocs.org/en/stable/ is in your "@PATH@":http://www.linfo.org/path_env_var.html.
 
 h2. Reference and Filter Sequences
 

@@ -36,7 +36,16 @@ p. Now, in this example, you should have three sample directories. Within each s
 
 p. Within each directory, create a file or symbolic link named set1.fq that contains the input RNA-Seq dataset.
 
-h2. Run RNAseq_process_data.sh
+p. You should now have a working directory that will run the RNA-Seq Toolkit.
+
+h2. Data Preprocessing
+
+p. Although you can run the whole RNA-Seq pipeline from start to finish, I
+typically recommend running the preprocessing steps first, check the output
+and then decide to proceed to the later steps. The preprocessing steps will
+remove low-quality data, trim adapters (if requested) and remove reads that
+match any filter sequence (see "above":#quality-control-filter-sequences). After looking over the results of the
+preprocessing, you can easily move to the read mapping phase of the project.
 
 h2. Evaluate Output
 

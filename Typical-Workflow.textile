@@ -99,9 +99,7 @@ p. For example, if you work with dokuwiki, you could run this command to generat
 
 @qc.sh -q -h S*@
 
-# generate_mapped_reads_count.sh [directories]
-# qc_mapping_summary.sh
-
+h2. Map Reads to a Reference Genome
 
 
 

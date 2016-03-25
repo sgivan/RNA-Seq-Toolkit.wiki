@@ -42,6 +42,10 @@ h2. Data Preprocessing
 
 p. Although you can run the whole RNA-Seq pipeline from start to finish, I typically recommend running the preprocessing steps first, check the output and then decide to proceed to the later steps. The preprocessing steps will remove low-quality data, trim adapters (if requested) and remove reads that match any filter sequence (see "above":#quality-control-filter-sequences). After looking over the results of the preprocessing, you can easily move to the read mapping phase of the project.
 
+h3. Run Preprocessing Script
+
+p. To run the data preprocessing routines, use the @RNAseq_process_data.sh@ script. At the "University of Missouri Informatics Research Core Facility
+
 h2. Evaluate Output
 
 # generate_mapped_reads_count.sh [directories]

@@ -18,7 +18,7 @@ p. Collect all the sequences in fasta format and concatenate them in a single fi
 
 h3. The Index Directory
 
-p. Put @refseq.fa@ and @filter.fa@ into a directory called @index@. Use bowtie-build to create a bowtie1 index of filter.fa named filter: @bowtie-build filter filter.fa@. Use bowtie2-build to create a bowtie2 index of refseq.fa named refseq: @bowtie2-build refseq refseq.fa@.
+p. Put @refseq.fa@ and @filter.fa@ into a directory called @index@. Use bowtie-build to create a bowtie1 index of filter.fa named filter: @bowtie-build filter.fa filter@. Use bowtie2-build to create a bowtie2 index of refseq.fa named refseq: @bowtie2-build refseq.fa refseq@.
 
 p. Remember the location of the index directory, you will need its path later.
 

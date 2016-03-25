@@ -2,11 +2,19 @@ h1. Typical RNA-Seq-Toolkit Workflow
 
 h2. Reference and Filter Sequences
 
+h3. Reference Sequence
+
+p. The reference sequence (refseq) is what you will map the RNA-Seq reads to. The refseq can be a single sequence or any number of sequences in a single fasta file. Name the file refseq.fa.
+
 h3. Quality Control: Filter Sequences
 
 p. One step of the quality control procedure is to remove sequences that originate from dubious sources or unwanted organelles, genomic regions or organisms. For example, in Illumina sequence datasets, there is almost always some PhiX sequence. So, include the "PhiX genome sequence":http://www.ncbi.nlm.nih.gov/nuccore/9626372/?report=fasta in the filter file to remove the PhiX reads from the set of sequences that will be mapped to the reference genome. Another typical filter sequence is the mitochondrial genome of the organism of interest. Finally, repeat elements are often included in the filter file. The sequences of repeat elements from a wide variety of organisms can be found in "RepBase":http://www.girinst.org/server/RepBase/index.php . 
 
 p. Collect all the sequences in fasta format and concatenate them in a single file called filter.fa.
+
+h3. The Index Directory
+
+p. Put refseq.fa and filter.fa into a directory called "index". Use bowtie-build to create a bowtie1 index of filter.fa named filter: <code>bowtie-build filter filter.fa</code> . Use bowtie2-build to create a bowtie2 index of refseq.fa named refseq: <code>bowtie2-build refseq refseq.fa</code> .
 
 p. Create a symbolic link named "index" to the directory containing the reference sequence and the "filter" sequence.
 

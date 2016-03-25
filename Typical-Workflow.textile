@@ -46,6 +46,42 @@ h3. Run Preprocessing Script
 
 p. To run the data preprocessing routines, use the @RNAseq_process_data.sh@ script. At the "University of Missouri Informatics Research Core Facility":https://bioinfo.ircf.missouri.edu , we normally process data with a computer cluster that uses the "openlava":http://openlava.org queueing system. This functionality is built into the @RNAseq_process_data.sh@ script.
 
+h4. Single-end DNA Sequence Data
+
+p. If you have single-end (SE) DNA sequence data (vs paired-end DNA sequence data), run this command to preprocess the raw data in each sample directory (assuming the sample directories are named S1, S2, S3 ...):
+
+@RNAseq_process_data.sh --preprocess_only --bsub --threads 8 --seonly S*@
+
+* @--preprocess_only@ tells the script to stop after the preprocessing steps
+* @--bsub@ tells the script to submit the jobs to a cluster using "openlava":http://openlava.org
+* @--threads 8@ tells the script to use 8 processors
+* @--seonly@ tells the script to expect SE DNA sequence data
+* @S*@ specifies the sample directories to analyze (@*@ is a wildcard)
+
+h4. Single-end DNA Sequence Data with Tru-Seq Adapters
+
+p. You may need to trim adapter sequence from your reads. Tru-Seq adapters are common. To trim Tru-Seq adapters from SE data:
+
+@RNAseq_process_data.sh --preprocess_only --adapter AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --bsub --threads 8 --seonly S*@
+
+* @--adapter AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC@ tells the script to trim AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC from the RNA-Seq reads
+
+h4. Paired-end DNA Sequence Data
+
+p. If you are working with paired-end (PE) DNA sequence data, run this command:
+
+@RNAseq_process_data.sh --preprocess_only --bsub --threads 8 S*@
+
+* notice that the @--seonly@ flag is removed
+
+h4. Paired-end DNA Sequence Data with Tru-Seq Adapters
+
+p. If you are working with PE data with Tru-Seq adapters, run this command:
+
+@RNAseq_process_data.sh --preprocess_only --adapter AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC --bsub --threads 8 S*@
+
+* notice that the @--seonly@ flag is removed
+
 h2. Evaluate Output
 
 # generate_mapped_reads_count.sh [directories]

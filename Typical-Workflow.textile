@@ -46,6 +46,8 @@ h3. Run Preprocessing Script
 
 p. To run the data preprocessing routines, use the @RNAseq_process_data.sh@ script. At the "University of Missouri Informatics Research Core Facility":https://bioinfo.ircf.missouri.edu , we normally process data with a computer cluster that uses the "openlava":http://openlava.org queueing system. This functionality is built into the @RNAseq_process_data.sh@ script.
 
+h2. Map Reads to a Reference Genome
+
 h4. Single-end DNA Sequence Data
 
 p. If you have single-end (SE) DNA sequence data (vs paired-end DNA sequence data), run this command to preprocess the raw data in each sample directory (assuming the sample directories are named S1, S2, S3 ...):
@@ -99,7 +101,6 @@ p. For example, if you work with dokuwiki, you could run this command to generat
 
 @qc.sh -q -h S*@
 
-h2. Map Reads to a Reference Genome
 
 
 

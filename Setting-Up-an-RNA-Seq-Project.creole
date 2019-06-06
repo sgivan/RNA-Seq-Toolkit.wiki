@@ -8,7 +8,7 @@ It is likely that your specific data files have very different names. Just be su
 
 == Create Project Directory & Organize Data Files
 
-The following block contains the paired fastq files for a project named 'big_project'. In this example, there are three sample types: C, R and D. **Note that you may have a different number of sample types** -- it is very common to have only two sample types. We need to find a way to refer to these files using more generic names. The RNA-Seq Tookit (RST) expects certain files to follow a specific nomenclature, which we will introduce during this process. Looking at these file names, you can see two useful patterns. First, the files start with a single letter that reflects the sample type (C, R and D). Second, the 15 sample replicates are represented by the **S** term in the file name; ie, C_39_40_**S5**_R1_001.fastq contains reads from Sample 5.
+The following section contains the paired fastq file names for a project named 'big_project'. In this example, there are three sample types: C, R and D. **Note that you may have a different number of sample types** -- it is very common to have only two sample types. We need to find a way to refer to these files using more generic names. The RNA-Seq Tookit (RST) expects certain files to follow a specific nomenclature, which we will introduce during this process. Looking at these file names, you can see two useful patterns. First, the file names start with a single letter that reflects the sample type (C, R and D). Second, the 15 sample replicates are represented by the **S** term in the file name; ie, C_39_40_**S5**_R1_001.fastq contains reads from Sample 5.
 
 {{{
 C_31_34_S1_R1_001.fastq  C_33_35_S3_R1_001.fastq  C_39_40_S5_R1_001.fastq  D_2_3_S7_R1_001.fastq  D_6_8_S9_R1_001.fastq    R_21_23_S11_R1_001.fastq  R_24_25_S13_R1_001.fastq  R_29_30_S15_R1_001.fastq
@@ -17,7 +17,7 @@ C_32_37_S2_R1_001.fastq  C_36_38_S4_R1_001.fastq  D_1_5_S6_R1_001.fastq    D_4_7
 C_32_37_S2_R2_001.fastq  C_36_38_S4_R2_001.fastq  D_1_5_S6_R2_001.fastq    D_4_7_S8_R2_001.fastq  D_9_10_S10_R2_001.fastq  R_22_26_S12_R2_001.fastq  R_27_28_S14_R2_001.fastq
 }}}
 
-The first thing to do is create a directory that will contain this project. Within that directory, create a directory called "data". Within the data directory, create a symbolic link to the directory containing the fastq files, listed above, and another directory named "current". Inside of the "current" directory, create a new directory for each sample -- we've got 15.
+The first thing to do is create a directory that will contain this entire project. Within that directory, create a directory called "data". Within the "data" directory, create a symbolic link to the directory containing the fastq files, listed above, and another directory named "current". Inside of the "current" directory, create a new directory for each sample -- we've got 15.
 
 {{{
 mkdir big_project

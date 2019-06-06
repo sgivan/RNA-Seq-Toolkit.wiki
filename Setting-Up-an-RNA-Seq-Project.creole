@@ -1,0 +1,103 @@
+= Setting Up an RNA-Seq Project
+
+== Identify Control and Experimental Samples
+
+The RNA-Seq Toolkit (RST) expects a specific system of file nomenclature and file organization. As you will see, below, all samples are called **Samples** and are suffixed with an integer. For example, if an experiment has 6 sample replicates, they will eventually be named Sample_1, Sample_2, Sample_3, Sample_4, Sample_5 and Sample_6. **Importantly**, all the control samples should be collected in the first set of Sample_* names. So, in the above example, if there are 3 control and 3 experimental sample replicates, make sure that Sample_1, Sample_2 and Sample_3 contain the **control** samples, whereas Sample_4, Sample_5 and Sample_6 contain the **experimental** samples. If there are more than one experimental sample types that will be compared to the control, make sure they are grouped into blocks of Sample_* directories. For example, if we modify the above example to include 9 sample replicates of **control**, **experimental_1** and **experimental_2**, the RNA-Seq data sets for the **control** samples will be in Sample_1, Sample_2 and Sample_3. **experimental_1** samples will be in Sample_4, Sample_5 and Sample_6. **experimental_2** samples will be in Sample_7, Sample_8 and Sample_9. As you will see, below, there are ways to generalize this process by creating [[https://en.wikipedia.org/wiki/Symbolic_link|symbolic links]] that follow a specific nomenclature.
+
+It is likely that your specific data files have very different names. Just be sure to organize your sample replicates into blocks of consecutive (directory) names and have the control samples in the first block. You will create symbolic links to generalize the specific names of your data files into RST names. If you fail to organize your samples in this way, the automated DESeq2 differential expression analysis will be invalid. Also, be sure to keep a map of directory names to actual sample names.
+
+== Create Project Directory & Organize Data Files
+
+The following block contains the paired fastq files for a project named 'big_project'. In this example, there are three sample types: C, R and D. **Note that you may have a different number of sample types** -- it is very common to have only two sample types. We need to find a way to refer to these files using more generic names. The RNA-Seq Tookit (RST) expects certain files to follow a specific nomenclature, which we will introduce during this process. Looking at these file names, you can see two useful patterns. First, the files start with a single letter that reflects the sample type (C, R and D). Second, the 15 sample replicates are represented by the **S** term in the file name; ie, C_39_40_**S5**_R1_001.fastq contains reads from Sample 5.
+
+{{{
+C_31_34_S1_R1_001.fastq  C_33_35_S3_R1_001.fastq  C_39_40_S5_R1_001.fastq  D_2_3_S7_R1_001.fastq  D_6_8_S9_R1_001.fastq    R_21_23_S11_R1_001.fastq  R_24_25_S13_R1_001.fastq  R_29_30_S15_R1_001.fastq
+C_31_34_S1_R2_001.fastq  C_33_35_S3_R2_001.fastq  C_39_40_S5_R2_001.fastq  D_2_3_S7_R2_001.fastq  D_6_8_S9_R2_001.fastq    R_21_23_S11_R2_001.fastq  R_24_25_S13_R2_001.fastq  R_29_30_S15_R2_001.fastq
+C_32_37_S2_R1_001.fastq  C_36_38_S4_R1_001.fastq  D_1_5_S6_R1_001.fastq    D_4_7_S8_R1_001.fastq  D_9_10_S10_R1_001.fastq  R_22_26_S12_R1_001.fastq  R_27_28_S14_R1_001.fastq
+C_32_37_S2_R2_001.fastq  C_36_38_S4_R2_001.fastq  D_1_5_S6_R2_001.fastq    D_4_7_S8_R2_001.fastq  D_9_10_S10_R2_001.fastq  R_22_26_S12_R2_001.fastq  R_27_28_S14_R2_001.fastq
+}}}
+
+The first thing to do is create a directory that will contain this project. Within that directory, create a directory called "data". Within the data directory, create a symbolic link to the directory containing the fastq files, listed above, and another directory named "current". Inside of the "current" directory, create a new directory for each sample -- we've got 15.
+
+{{{#!sh
+mkdir big_project
+cd big_project
+mkdir data
+cd data
+ln -s /path/to/fastq/files ./original_files
+mkdir current
+cd current
+mkdir Sample_{1..15}
+#maybe mkdir Sample_{01..15}
+}}}
+
+We need a way to create symbolic links with generalized names to both fastq files per sample within the correct 'Sample_*** directory in **big_project/data/current**. This is probably the most tedious part of the process. But, it's necessary to do this to enable all subsequent steps. There are multiple ways to accomplish this task, from doing it all manually to scripting it at different levels. I'm going to do it partially scripted. I'm going to manually go into each directory and run a series of commands to set up the file structure. This is manageable when there are 15 samples. It would probably be too much work if there were hundreds of samples. In that case, I'd probably resort to writing a more complicated script to accomplish the task. In any case, here's one way to do it in this situation:
+
+{{{#!sh
+cd Sample_1
+dir=$(pwd | sed -E 's/.+\/Sample_//'); \
+cnt=0;
+for file in ../original_files/*S${dir}_*; \
+do echo $file; \
+ln -fs $file ./; \
+nopathname=$(echo $file | sed -r 's/.+\/(.+)$/\1/') \
+let "cnt++"; \
+ln -s $nopathname set${cnt}.fq; \
+done
+
+cd ../Sample_2
+}}}
+
+It could get really tedious typing all those commands for each of the 15 Sample directories. So, I put the commands in a file called `symlink_fastq.sh` in the "current" directory. Feel free to download the script and adpapt it to your situation: [[/attachment/wiki/private/docs/HowToUseTheRNA-Seq-Toolkit/SettingUpAProject/symlink_fastq.sh|symlink_fastq.sh]]. So, then I can just cd into each directory and run the commands in that file:
+
+{{{#!sh
+cd Sample_1
+sh ../symlink_fastq.sh
+cd ../Sample_2
+sh ../symlink_fastq.sh
+cd ../Sample_3
+sh ../symlink_fastq.sh
+# and so on
+}}}
+
+The final result is a file structure like this 'within each Sample directory**:
+
+{{{#!sh
+lrwxrwxrwx 1 41 Apr 20 04:49 C_31_34_S1_R1_001.fastq -> ../original_files/C_31_34_S1_R1_001.fastq
+lrwxrwxrwx 1 41 Apr 20 04:49 C_31_34_S1_R2_001.fastq -> ../original_files/C_31_34_S1_R2_001.fastq
+lrwxrwxrwx 1 23 Apr 20 04:49 set1.fq -> C_31_34_S1_R1_001.fastq
+lrwxrwxrwx 1 23 Apr 20 04:49 set2.fq -> C_31_34_S1_R2_001.fastq
+}}}
+
+One of the most important aspects of these actions is that there are now two symbolic links named `set1.fq` and `set2.fq` within each Sample directory. These two symlinks exist within each of the Sample directories, but they 'point** to different files, depending on which directory we look into. For example, the directory above is Sample_1. If we look into Sample_5, it looks slightly different:
+
+{{{#!sh
+lrwxrwxrwx 1 41 Apr 20 04:50 C_39_40_S5_R1_001.fastq -> ../original_files/C_39_40_S5_R1_001.fastq
+lrwxrwxrwx 1 41 Apr 20 04:50 C_39_40_S5_R2_001.fastq -> ../original_files/C_39_40_S5_R2_001.fastq
+lrwxrwxrwx 1 23 Apr 20 04:50 set1.fq -> C_39_40_S5_R1_001.fastq
+lrwxrwxrwx 1 23 Apr 20 04:50 set2.fq -> C_39_40_S5_R2_001.fastq
+}}}
+
+As you can see, the `set1.fq` and `set2.fq` symlinks within the `Sample_5` directory point to the fastq files for sample !#5. Whereas the symlinks with the same name within the `Sample_1` directory point to the fastq files for sample !#1. In this way we've generalized the input fastq files to be named `set1.fq` or `set2.fq`, but the contents of the files pointed to by the symlinks is different.
+
+== Current Directory Structure
+
+Remember that our root project directory is called "big_project". The flow of this page has set up the "data" directory. So, the resulting structure is:
+
+{{{
+big_project
+--data
+----current
+------Sample_01
+--------C_31_34_S1_R1_001.fastq -> ../../original_files/C_31_34_S1_R1_001.fastq
+--------set1.fq -> C_31_34_S1_R1_001.fastq
+--------C_31_34_S1_R2_001.fastq -> ../../original_files/C_31_34_S1_R2_001.fastq
+--------set2.fq -> C_31_34_S1_R2_001.fastq
+------Sample_02
+--------C_32_37_S2_R1_001.fastq -> ../../original_files/C_32_37_S2_R1_001.fastq
+--------set1.fq -> C_32_37_S2_R1_001.fastq
+--------C_32_37_S2_R2_001.fastq -> ../../original_files/C_32_37_S2_R2_001.fastq
+--------set2.fq -> C_32_37_S2_R2_001.fastq
+      ... <Sample_03 - Sample_15 directories set up in a similar fashion>
+----original_files -> /path/to/raw/fastq/files
+}}}

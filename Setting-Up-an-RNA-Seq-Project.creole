@@ -69,7 +69,7 @@ lrwxrwxrwx 1 23 Apr 20 04:49 set1.fq -> C_31_34_S1_R1_001.fastq
 lrwxrwxrwx 1 23 Apr 20 04:49 set2.fq -> C_31_34_S1_R2_001.fastq
 }}}
 
-One of the most important aspects of these actions is that there are now two symbolic links named `set1.fq` and `set2.fq` within each Sample directory. These two symlinks exist within each of the Sample directories, but they 'point** to different files, depending on which directory we look into. For example, the directory above is Sample_1. If we look into Sample_5, it looks slightly different:
+One of the most important aspects of these actions is that there are now two symbolic links named {{{set1.fq}}} and {{{set2.fq}}} within each Sample directory. These two symbolic links exist within each of the Sample directories, but they **point to different files**, depending on which directory we look into. For example, the directory above is Sample_1. If we look into Sample_5, it looks slightly different:
 
 {{{
 lrwxrwxrwx 1 41 Apr 20 04:50 C_39_40_S5_R1_001.fastq -> ../original_files/C_39_40_S5_R1_001.fastq
@@ -78,7 +78,7 @@ lrwxrwxrwx 1 23 Apr 20 04:50 set1.fq -> C_39_40_S5_R1_001.fastq
 lrwxrwxrwx 1 23 Apr 20 04:50 set2.fq -> C_39_40_S5_R2_001.fastq
 }}}
 
-As you can see, the `set1.fq` and `set2.fq` symlinks within the `Sample_5` directory point to the fastq files for sample !#5. Whereas the symlinks with the same name within the `Sample_1` directory point to the fastq files for sample !#1. In this way we've generalized the input fastq files to be named `set1.fq` or `set2.fq`, but the contents of the files pointed to by the symlinks is different.
+As you can see, the {{{set1.fq}}} and {{{set2.fq}}} symlinks within the {{{Sample_5}}} directory point to the fastq files for sample #5. Whereas the symbolic links with the same name within the {{{Sample_1}}} directory point to the fastq files for sample #1. In this way we've generalized the input fastq files to be named {{{set1.fq}}} or {{{set2.fq}}}, but the contents of the files pointed to by the symlinks is different.
 
 == Current Directory Structure
 

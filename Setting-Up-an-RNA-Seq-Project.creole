@@ -31,9 +31,9 @@ mkdir Sample_{1..15}
 #maybe mkdir Sample_{01..15}
 }}}
 
-We need a way to create symbolic links with generalized names to both fastq files per sample within the correct **Sample_{{{*}}}** directory in **big_project/data/current**. This is probably the most tedious part of the process. But, it's necessary to do this to enable all subsequent steps. There are multiple ways to accomplish this task, from doing it all manually to scripting it at different levels. I'm going to do it partially scripted. I'm going to manually go into each directory and run a series of commands to set up the file structure. This is manageable when there are 15 samples. It would probably be too much work if there were hundreds of samples. In that case, I'd probably resort to writing a more complicated script to accomplish the task. In any case, here's one way to do it in this situation:
+We need a way to create symbolic links with generalized names to both fastq files per sample within the correct **Sample_{{{*}}}** directory in **big_project/data/current**. This is probably the most tedious part of the process. But, it's necessary to do this to enable all subsequent steps. There are multiple ways to accomplish this task, from doing it all manually to scripting it at different levels. I'm going to do it partially scripted. I'll manually go into each directory and run a series of commands to set up the file structure. This is manageable when there are 15 samples. It would probably be too much work if there were hundreds of samples. In that case, I'd probably resort to writing a more complicated script to accomplish the task. In any case, here's one way to do it in this situation:
 
-{{{#!sh
+{{{
 cd Sample_1
 dir=$(pwd | sed -E 's/.+\/Sample_//'); \
 cnt=0;
@@ -50,7 +50,7 @@ cd ../Sample_2
 
 It could get really tedious typing all those commands for each of the 15 Sample directories. So, I put the commands in a file called `symlink_fastq.sh` in the "current" directory. Feel free to download the script and adpapt it to your situation: [[/attachment/wiki/private/docs/HowToUseTheRNA-Seq-Toolkit/SettingUpAProject/symlink_fastq.sh|symlink_fastq.sh]]. So, then I can just cd into each directory and run the commands in that file:
 
-{{{#!sh
+{{{
 cd Sample_1
 sh ../symlink_fastq.sh
 cd ../Sample_2
@@ -62,7 +62,7 @@ sh ../symlink_fastq.sh
 
 The final result is a file structure like this 'within each Sample directory**:
 
-{{{#!sh
+{{{
 lrwxrwxrwx 1 41 Apr 20 04:49 C_31_34_S1_R1_001.fastq -> ../original_files/C_31_34_S1_R1_001.fastq
 lrwxrwxrwx 1 41 Apr 20 04:49 C_31_34_S1_R2_001.fastq -> ../original_files/C_31_34_S1_R2_001.fastq
 lrwxrwxrwx 1 23 Apr 20 04:49 set1.fq -> C_31_34_S1_R1_001.fastq
@@ -71,7 +71,7 @@ lrwxrwxrwx 1 23 Apr 20 04:49 set2.fq -> C_31_34_S1_R2_001.fastq
 
 One of the most important aspects of these actions is that there are now two symbolic links named `set1.fq` and `set2.fq` within each Sample directory. These two symlinks exist within each of the Sample directories, but they 'point** to different files, depending on which directory we look into. For example, the directory above is Sample_1. If we look into Sample_5, it looks slightly different:
 
-{{{#!sh
+{{{
 lrwxrwxrwx 1 41 Apr 20 04:50 C_39_40_S5_R1_001.fastq -> ../original_files/C_39_40_S5_R1_001.fastq
 lrwxrwxrwx 1 41 Apr 20 04:50 C_39_40_S5_R2_001.fastq -> ../original_files/C_39_40_S5_R2_001.fastq
 lrwxrwxrwx 1 23 Apr 20 04:50 set1.fq -> C_39_40_S5_R1_001.fastq

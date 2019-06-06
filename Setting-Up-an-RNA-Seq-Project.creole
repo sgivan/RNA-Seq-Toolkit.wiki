@@ -19,7 +19,7 @@ C_32_37_S2_R2_001.fastq  C_36_38_S4_R2_001.fastq  D_1_5_S6_R2_001.fastq    D_4_7
 
 The first thing to do is create a directory that will contain this project. Within that directory, create a directory called "data". Within the data directory, create a symbolic link to the directory containing the fastq files, listed above, and another directory named "current". Inside of the "current" directory, create a new directory for each sample -- we've got 15.
 
-{{{#!sh
+{{{
 mkdir big_project
 cd big_project
 mkdir data

@@ -31,7 +31,7 @@ mkdir Sample_{1..15}
 #maybe mkdir Sample_{01..15}
 }}}
 
-We need a way to create symbolic links with generalized names to both fastq files per sample within the correct 'Sample_*** directory in **big_project/data/current**. This is probably the most tedious part of the process. But, it's necessary to do this to enable all subsequent steps. There are multiple ways to accomplish this task, from doing it all manually to scripting it at different levels. I'm going to do it partially scripted. I'm going to manually go into each directory and run a series of commands to set up the file structure. This is manageable when there are 15 samples. It would probably be too much work if there were hundreds of samples. In that case, I'd probably resort to writing a more complicated script to accomplish the task. In any case, here's one way to do it in this situation:
+We need a way to create symbolic links with generalized names to both fastq files per sample within the correct **Sample_{{{*}}}** directory in **big_project/data/current**. This is probably the most tedious part of the process. But, it's necessary to do this to enable all subsequent steps. There are multiple ways to accomplish this task, from doing it all manually to scripting it at different levels. I'm going to do it partially scripted. I'm going to manually go into each directory and run a series of commands to set up the file structure. This is manageable when there are 15 samples. It would probably be too much work if there were hundreds of samples. In that case, I'd probably resort to writing a more complicated script to accomplish the task. In any case, here's one way to do it in this situation:
 
 {{{#!sh
 cd Sample_1

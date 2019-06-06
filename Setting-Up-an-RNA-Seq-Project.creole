@@ -48,7 +48,7 @@ done
 cd ../Sample_2
 }}}
 
-It could get really tedious typing all those commands for each of the 15 Sample directories. So, I put the commands in a file called `symlink_fastq.sh` in the "current" directory. Feel free to download the script and adpapt it to your situation: [[/attachment/wiki/private/docs/HowToUseTheRNA-Seq-Toolkit/SettingUpAProject/symlink_fastq.sh|symlink_fastq.sh]]. So, then I can just cd into each directory and run the commands in that file:
+It could get really tedious typing all those commands for each of the 15 Sample directories. So, I put the commands in a file called `symlink_fastq.sh` in the "current" directory. Feel free to download the script and adpapt it to your situation: [[symlink_fastq.sh|https://github.com/sgivan/RNA-Seq-Toolkit/blob/FirstSTAR/bin/symlink_fastq.sh]]. So, then I can just cd into each directory and run the commands in that file:
 
 {{{
 cd Sample_1

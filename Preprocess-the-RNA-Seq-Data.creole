@@ -4,13 +4,10 @@ An important step of doing and RNA-Seq analysis is to ensure that you are workin
 
 == Overview of Preprocessing Steps
 
-1) Filter out reads with a more than allowable proportion of low-quality bases.
-
-2) Trim low quality bases from the 5' and 3' ends of reads. Remove any trimmed reads that are now too short.
-
-3) Filter out reads that match sequences of low interest. For a non-plant eukaryotic reference genome, this set of sequences typically contains the mitochondrial genome, the ribosomal RNA genes and the sequences of repeat elements. The repeat element sequences are usually extracted from [[RepBase|http://www.girinst.org/repbase/]].
-
-4) For Paired-End (PE) reads, generate matched files of read pairs. During steps 1-3, above, often one read of a pair is removed from the collection. Many aligners, including STAR, need input files containing both pairs of reads. So, we need to create these input files after individual reads have been removed. We also save all the unpaired, or Single End (SE), reads to align them independently.
+# Filter out reads with a more than allowable proportion of low-quality bases.
+# Trim low quality bases from the 5' and 3' ends of reads. Remove any trimmed reads that are now too short.
+# Filter out reads that match sequences of low interest. For a non-plant eukaryotic reference genome, this set of sequences typically contains the mitochondrial genome, the ribosomal RNA genes and the sequences of repeat elements. The repeat element sequences are usually extracted from [[RepBase|http://www.girinst.org/repbase/]].
+# For Paired-End (PE) reads, generate matched files of read pairs. During steps 1-3, above, often one read of a pair is removed from the collection. Many aligners, including STAR, need input files containing both pairs of reads. So, we need to create these input files after individual reads have been removed. We also save all the unpaired, or Single End (SE), reads to align them independently.
 
 == Create the Sequence Filter Index
 
@@ -40,13 +37,12 @@ big_project
 
 Within the **align** directory, we need to create two symbolic links:
 
-1) Create symbolic link to bowtie1 directory containing the **filter** sequences, described in 3), [[above|Preprocess-the-RNA-Seq-Data#Overview-of-Preprocessing-Steps]]. 
+# Create symbolic link to bowtie1 directory containing the **filter** sequences, described in 3), [[above|Preprocess-the-RNA-Seq-Data#Overview-of-Preprocessing-Steps]].
+# Create a symbolic link to the directory //containing// the [[Create a Genome Reference Index]].
 
-2) Create a symbolic link to the directory //containing// the [[Create a Genome Reference Index]].
+Also, we need to create a separate directory for each sample replicate. These should be named the same as the [[input data directories|Setting Up and RNA-Seq Project]]. If you've followed the instructions so far, the data input fastq files should be contained within directories named {{{data/current/Sample_*}}}. If so, you can run the {{{setup.sh}}} script included with the RNA-Seq Toolkit (RST) to create the new directories you need within the **align** directory.
 
-Also, we need to create a separate directory for each sample replicate. These should be named the same as the [[SettingUpAProject|input data directories]]. If you've followed the instructions so far, the data input fastq files should be contained within directories named `data/current/Sample_*`. If so, you can run the `setup.sh` script included with the RNA-Seq Toolkit (RST) to create the new directories you need within the **align** directory.
-
-{{{#!sh
+{{{
 mkdir align
 cd align
 ln -s /path/to/directory/containing/filter/index ./index.preprocess
@@ -98,15 +94,15 @@ rm Sample_*/set2*
 
 == Run the Preprocessing Steps
 
-To run the preprocessing steps, use the `RNAseq_process_data.sh` script included with the RST. Before running the script, make sure the following programs are in your linux path:
+To run the preprocessing steps, use the {{{RNAseq_process_data.sh}}} script included with the RST. Before running the script, make sure the following programs are in your linux path:
 
-1) [[https://github.com/samtools/samtools|samtools]] \\
-2) [[http://hannonlab.cshl.edu/fastx_toolkit/|FASTX toolkit]] \\
-3) [[http://bowtie-bio.sourceforge.net/index.shtml|bowtie]] (version 1) \\
+# [[samtools|https://github.com/samtools/samtools]]
+# [[FASTX toolkit|http://hannonlab.cshl.edu/fastx_toolkit/]]
+# [[bowtie|http://bowtie-bio.sourceforge.net/index.shtml]] (version 1)
 
 Then, run the RNAseq_process_data.sh script. A typical invocation looks like this, where I use 4 threads per job and submit the jobs to the [[/BioCluster2/HowToSubmitJobs|Slurm scheduler]] of the [[/BioCluster2|IRCF BioCluster2]].
 
-{{{#!sh
+{{{
 RNAseq_process_data.sh --preprocess_only --submit --threads 4 Sample_*
 }}}
 
@@ -114,7 +110,7 @@ If you are not working with paired-end data, be sure to add the `--seonly` argum
 
 You should be able to see the jobs running in the job queue:
 
-{{{#!sh
+{{{
 squeue -u sgivan
 
              JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
@@ -127,7 +123,7 @@ squeue -u sgivan
 
 After the jobs finish, each Sample_* directory should look something like this:
 
-{{{#!sh
+{{{
 ls -gGh Sample_1
 total 4.9G
 -rw-r--r-- 1    0 Apr 20 15:24 Sample_1.e
@@ -150,10 +146,10 @@ lrwxrwxrwx 1   51 Apr 20 15:00 set2_00.fq -> ../../data/current/Sample_1/C_31_34
 
 Some Notes about these files:
 
-1) `Sample_1.o` and `Sample_1.e` contain the STDOUT and STDERR from the command submitted to Slurm. These may contain useful information if the job failed. \\
-2) `cmd` contains the command run on a compute node. In this case, it is another script from the RST. \\
-3) `preprocess` is a directory containing logs and output files from the preprocessing steps.
-{{{#!sh
+1) {{{Sample_1.o}}} and {{{Sample_1.e}}} contain the STDOUT and STDERR from the command submitted to Slurm. These may contain useful information if the job failed. \\
+2) {{{cmd}}} contains the command run on a compute node. In this case, it is another script from the RST. \\
+3) {{{preprocess}}} is a directory containing logs and output files from the preprocessing steps.
+{{{
 ls -gGh
 total 4.4G
 lrwxrwxrwx 1   53 Apr 20 15:24 index -> /share/ircf/projects/align/index//
@@ -170,7 +166,7 @@ lrwxrwxrwx 1   16 Apr 20 15:58 set2.fq -> set2_qt_qf_sf.fq
 -rw-r--r-- 1  166 Apr 20 15:58 set2_qt_qf_bwt.log
 -rw-r--r-- 1 5.4G Apr 20 15:58 set2_qt_qf_sf.fq
 }}}
-4) There are a series of interconnected symbolic links. Moving forward, the most important files are `read_1` and `read_2`, which are the matched PE sequence files, and `read_1.1` and `read_2.1`, which are the SE sequences removed during PE matching process. These files will serve as input to the alignment steps. \\
+4) There are a series of interconnected symbolic links. Moving forward, the most important files are {{{read_1}}} and {{{read_2}}}, which are the matched PE sequence files, and {{{read_1.1}}} and {{{read_2.1}}}, which are the SE sequences removed during PE matching process. These files will serve as input to the alignment steps. \\
 
 At this point, you can [[QualityControlMetrics|generate a TracWiki table of quality control metrics]]. See also [[MakeSummaryWikiTables|here]].
 

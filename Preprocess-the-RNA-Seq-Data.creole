@@ -40,7 +40,7 @@ big_project
 
 Within the **align** directory, we need to create two symbolic links:
 
-1) Create symbolic link to bowtie1 directory containing the **filter** sequences, described in 3), [[above|./#Overview of Preprocessing Steps]]. 
+1) Create symbolic link to bowtie1 directory containing the **filter** sequences, described in 3), above. 
 
 2) Create a symbolic link to the directory //containing// the [[Create a Genome Reference Index]].
 

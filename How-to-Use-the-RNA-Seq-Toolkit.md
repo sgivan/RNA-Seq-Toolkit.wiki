@@ -4,9 +4,9 @@ The RNA-Seq Toolkit (RST) can be downloaded from [[github|https://github.com/sgi
 
 Follow the links below to learn how to use the RNA-Seq Toolkit.
 
-[[./SettingUpAProject|Setting Up an RNA-Seq Project]]
+[[Setting Up an RNA-Seq Project]]
 
-[[./CreateRefGenomeIndex|Create a Reference Genome Index]]
+[[Create a Genome Reference Index]]
 
 [[./PreprocessRNA-SeqData|Preprocess the RNA-Seq Data]]
 

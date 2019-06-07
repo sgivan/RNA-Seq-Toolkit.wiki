@@ -8,13 +8,13 @@ Follow the links below to learn how to use the RNA-Seq Toolkit.
 
 [[Create a Genome Reference Index]]
 
-[[./PreprocessRNA-SeqData|Preprocess the RNA-Seq Data]]
+[[Preprocess the RNA-Seq Data]]
 
-[[./AlignQCReadsToRefGenome|Align the Preprocessed Data to the Reference Genome]]
+[[Align the Preprocessed Data to the Reference Genome]]
 
-[[./DifferentialExpressionAnalysisDESeq2|Differential Gene Expression Analysis with DESeq2]]
+[[Differential Gene Expression Analysis with DESeq2]]
 
-[[./MakeSummaryWikiTables|Make Wiki Tables]]
+[[Make Wiki Tables]]
 
 
 

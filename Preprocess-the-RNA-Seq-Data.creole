@@ -40,9 +40,9 @@ big_project
 
 Within the **align** directory, we need to create two symbolic links:
 
-1) Create symbolic link to bowtie1 directory containing the **filter** sequences, described in 3), above. 
+1) Create symbolic link to bowtie1 directory containing the **filter** sequences, described in 3), [[above|./#Overview of Preprocessing Steps]]. 
 
-2) Create a symbolic link to the directory //containing// the [[CreateRefGenomeIndex|STAR genome index]].
+2) Create a symbolic link to the directory //containing// the [[Create a Genome Reference Index]].
 
 Also, we need to create a separate directory for each sample replicate. These should be named the same as the [[SettingUpAProject|input data directories]]. If you've followed the instructions so far, the data input fastq files should be contained within directories named `data/current/Sample_*`. If so, you can run the `setup.sh` script included with the RNA-Seq Toolkit (RST) to create the new directories you need within the **align** directory.
 

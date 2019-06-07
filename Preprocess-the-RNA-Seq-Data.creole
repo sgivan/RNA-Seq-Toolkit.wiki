@@ -28,7 +28,7 @@ Good sources of reference genome sequences are [[Ensembl|https://ensemble.org]] 
 
 == Set Up the Preprocess Directory
 
-Since the Preprocess directory will also be used for alignment, I typically name the directory **align**. Considering the [[/wiki/private/docs/HowToUseTheRNA-Seq-Toolkit/SettingUpAProject#CurrentDirectoryStructure|directory structure subsequent to the setup procedure]], the **align** directory should be created at the same depth as the **data** directory. A summarized view is:
+Since the Preprocess directory will also be used for alignment, I typically name the directory **align**. Considering the [[directory structure subsequent to the setup procedure|Setting Up an RNA-Seq Project#current-directory-structure]], the **align** directory should be created at the same depth as the **data** directory. A summarized view is:
 
 {{{
 big_project

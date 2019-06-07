@@ -1,4 +1,4 @@
-= Create a Reference Genome Sequence Index
+= Create a Genome Reference Sequence Index
 
 To facilitate the alignment of RNA-Seq reads to a reference genome, we need to create an index of the sequence.
 

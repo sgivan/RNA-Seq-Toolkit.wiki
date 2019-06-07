@@ -100,6 +100,8 @@ To run the preprocessing steps, use the {{{RNAseq_process_data.sh}}} script incl
 # [[FASTX toolkit|http://hannonlab.cshl.edu/fastx_toolkit/]]
 # [[bowtie|http://bowtie-bio.sourceforge.net/index.shtml]] (version 1)
 
+Also, note that the current version of the RNA-Seq Toolkit is configured to run using the [[Slurm job scheduler|https://slurm.schedmd.com/]]. Other versions that will run with different job schedulers will be released soon.
+
 Then, run the RNAseq_process_data.sh script. A typical invocation looks like this, where I use 4 threads per job and submit the jobs to the [[/BioCluster2/HowToSubmitJobs|Slurm scheduler]] of the [[/BioCluster2|IRCF BioCluster2]].
 
 {{{

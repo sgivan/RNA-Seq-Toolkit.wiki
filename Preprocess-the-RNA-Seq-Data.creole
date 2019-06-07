@@ -170,6 +170,6 @@ lrwxrwxrwx 1   16 Apr 20 15:58 set2.fq -> set2_qt_qf_sf.fq
 }}}
 4) There are a series of interconnected symbolic links. Moving forward, the most important files are {{{read_1}}} and {{{read_2}}}, which are the matched PE sequence files, and {{{read_1.1}}} and {{{read_2.1}}}, which are the SE sequences removed during PE matching process. These files will serve as input to the alignment steps. \\
 
-At this point, you can [[QualityControlMetrics|generate a TracWiki table of quality control metrics]]. See also [[MakeSummaryWikiTables|here]].
+At this point, you can [[Quality Control Metrics|generate a TracWiki table of quality control metrics]]. See also [[Make Summary Wiki Tables|here]].
 
-You are now ready to [[AlignQCReadsToRefGenome|align the Quality-Controlled & Cleaned reads to the reference genome]].
+You are now ready to [[Align QCReads To Ref Genome|align the Quality-Controlled & Cleaned reads to the reference genome]].

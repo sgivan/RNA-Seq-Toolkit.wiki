@@ -1,0 +1,165 @@
+= Align RNA-Seq Data to a Reference Genome
+
+This part of the tutorial assumes you've followed the standard procedure of the RNA-Seq Toolkit (RST) detailed on these pages:
+
+[[SettingUpAProject|Setting Up an RNA-Seq Project]] \\
+[[CreateRefGenomeIndex|Create a Reference Genome Index]]\\
+[[PreprocessRNA-SeqData|Preprocess the RNA-Seq Data]]
+
+== Use STAR to Align the RNA-Seq Sequences 
+
+Currently, the RST uses [[https://github.com/alexdobin/STAR|STAR]] to align the RNA-Seq reads to a reference genome. If you have followed the standard RST procedure, you have already created a [[reference genome index]] and [[preprocessed the RNA-Seq data]]. We typically call the set of reads that have passed all the filtering and trimming steps is called the **QC Reads**. For Paired-End (PE) RNA-Seq data, these reads are contained within files that are named **read_1** and **read_2**. read_1 and read_2 contain the **paired** reads -- for every RNA-Seq read in read_1, its pair exists in read_2. Another set of files, **read_1.1** and **read_2.1** contains singleton reads created during the QC process when one member of a paired set of reads is removed. Both sets of files will be aligned separately to the reference genome.
+
+=== Create the index link
+
+During the [[PreprocessRNA-SeqData|preprocessing steps]], we created a symbolic link to the directory containing the bowtie index for the filter sequences. To use STAR, we must switch that link to point to the STAR index of the reference genome sequence. 
+
+{{{#!sh
+[04/23/18 12:18:07] dayhoff align-test/$ ls -Gg big_data
+total 36
+drwxr-xr-x 3 18 Apr 20 16:14 Sample_1
+drwxr-xr-x 3 18 Apr 20 16:21 Sample_2
+drwxr-xr-x 3 18 Apr 20 16:29 Sample_3
+drwxr-xr-x 3 18 Apr 20 16:12 Sample_4
+lrwxrwxrwx 1 16 Apr 20 15:23 index -> index.preprocess
+lrwxrwxrwx 1 45 Apr 20 13:46 index.align -> /share/ircf/projects/Middleton_SAG/STARindex/
+lrwxrwxrwx 1 46 Apr 20 13:45 index.preprocess -> /share/ircf/dbase/genomes/Mus_musculus/current
+[04/23/18 12:24:54] dayhoff align-test/$ rm index
+[04/23/18 12:25:13] dayhoff align-test/$ ln -s index.align index
+[04/23/18 12:25:20] dayhoff align-test/$ ls -Gg big_data
+total 36
+drwxr-xr-x 3 18 Apr 20 16:14 Sample_1
+drwxr-xr-x 3 18 Apr 20 16:21 Sample_2
+drwxr-xr-x 3 18 Apr 20 16:29 Sample_3
+drwxr-xr-x 3 18 Apr 20 16:12 Sample_4
+lrwxrwxrwx 1 11 Apr 23 12:25 index -> index.align
+lrwxrwxrwx 1 45 Apr 20 13:46 index.align -> /share/ircf/projects/Middleton_SAG/STARindex/
+lrwxrwxrwx 1 46 Apr 20 13:45 index.preprocess -> /share/ircf/dbase/genomes/Mus_musculus/current
+}}}
+
+=== Make sure STAR is in Your Path
+
+The STAR program may not be in your default path. The [[/computing/BioCluster2|IRCF BioCluster2]] uses the [[http://modules.sourceforge.net/|linux module system]] to manage software. The following example illustrates how to put STAR in your default PATH:
+
+{{{#!sh
+[04/23/18 12:28:56] dayhoff align-test/$ which STAR
+/usr/bin/which: no STAR in (/home/sgivan/bin:/usr/local/bin:/home/sgivan/bin:/usr/local/bin:/opt/openmpi/bin:/usr/local/bin:/usr/bin)
+[04/23/18 12:29:08] dayhoff align-test/$ module avail STAR
+
+---------------------- /share/apps/ircf/modulefiles ---------------------------------------------------------
+STAR/STAR-2.5.2a STAR/STAR-2.5.4b
+[04/23/18 12:30:39] dayhoff align-test/$ module load STAR/STAR-2.5.4b
+[04/23/18 12:30:44] dayhoff align-test/$ which STAR
+/share/apps/ircf/STAR/STAR/bin/Linux_x86_64/STAR
+}}}
+
+=== Use the RST to Automate the Alignment
+
+The actual alignment of the RNA-Seq data to the reference genome is facilitated by the RST script `RNAseq_process_data.sh`. This script has several options, which you can see by running the command `RNAseq_process_data.sh -h`. However, we typically use the default values for many of the options. A typical invocation of the script for the data, above, looks like:
+
+`RNAseq_process_data.sh --partial --submit --threads 8 Sample_?`
+
+The options used:
+
+`--partial` Skip the pre-processing steps and go directly to the alignment steps. We already ran the preprocessing steps [[PreprocessRNA-SeqData|earlier in the tutorial]]. \\
+`--submit` Submit the alignment jobs to the Slurm job scheduler. \\
+`--threads 8` Allocate 8 threads per job \\
+
+If you are working with non paired-end data, add the `--seonly` flag.
+
+The script will generate lots of output to your terminal. This is normal. It should look similar to this:
+
+{{{
+[04/23/18 14:15:57] dayhoff align-test/$ RNAseq_process_data.sh --partial --submit --threads 8 Sample_[234]
+script "/home/sgivan/projects/RNA-Seq-Toolkit/bin/RNAseq.sh"
+--> `Sample_2'
+--> `Sample_3'
+--> `Sample_4'
+run type is 'partial'
+RNAseq_script = 'NULL'
+flags =  -i 20 -I 500000 -t 8 -P /share/ircf/projects/big_data/align-test/index// -q 13 -n 32 -E 90
+entering loop
+cnt = '1'
+Mon Apr 23 14:16:14 CDT 2018
+Sample_2
+RNAseq_script set to'/home/sgivan/projects/RNA-Seq-Toolkit/bin/RNAseq.sh'
+run type still 'partial'
+/home/sgivan/projects/RNA-Seq-Toolkit/bin/RNAseq.sh -i 20 -I 500000 -t 8 -P /share/ircf/projects/big_data/align-test/index// -q 13 -n 32 -E 90 -p
+OUTPUT: Submitted batch job 75394
+success!
+cnt = '2'
+Mon Apr 23 14:16:14 CDT 2018
+Sample_3
+RNAseq_script set to'/home/sgivan/projects/RNA-Seq-Toolkit/bin/RNAseq.sh'
+run type still 'partial'
+/home/sgivan/projects/RNA-Seq-Toolkit/bin/RNAseq.sh -i 20 -I 500000 -t 8 -P /share/ircf/projects/big_data/align-test/index// -q 13 -n 32 -E 90 -p
+OUTPUT: Submitted batch job 75395
+success!
+cnt = '3'
+Mon Apr 23 14:16:15 CDT 2018
+Sample_4
+RNAseq_script set to'/home/sgivan/projects/RNA-Seq-Toolkit/bin/RNAseq.sh'
+run type still 'partial'
+/home/sgivan/projects/RNA-Seq-Toolkit/bin/RNAseq.sh -i 20 -I 500000 -t 8 -P /share/ircf/projects/big_data/align-test/index// -q 13 -n 32 -E 90 -p
+OUTPUT: Submitted batch job 75396
+success!
+
+}}}
+
+You can follow the jobs using the Slurm command squeue:
+
+{{{
+[04/23/18 14:16:15] dayhoff big_data/$ squeue -u sgivan
+             JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
+             75394   CLUSTER Sample_1   sgivan  R      11:26      1 compute-0-12
+             75394   CLUSTER Sample_2   sgivan  R      11:26      1 compute-0-12
+             75395   CLUSTER Sample_3   sgivan  R      11:26      1 compute-0-12
+             75396   CLUSTER Sample_4   sgivan  R      11:26      1 compute-0-12
+}}}
+
+
+=== Structure of Sample Directory After Alignment
+
+The structure of a Sample_* directory after the STAR jobs **finish** should look similar to:
+
+{{{
+[04/23/18 14:29:17] dayhoff Sample_1/$ ls -gGh
+total 11G
+-rw-r--r-- 1  15G Apr 23 13:46 PE_Aligned.out.sam
+-rw-r--r-- 1 1.9K Apr 23 13:46 PE_Log.final.out
+-rw-r--r-- 1  19K Apr 23 13:46 PE_Log.out
+-rw-r--r-- 1 1.3K Apr 23 13:46 PE_Log.progress.out
+-rw-r--r-- 1 1.4M Apr 23 13:46 PE_ReadsPerGene.out.tab
+-rw-r--r-- 1 6.0M Apr 23 13:46 PE_SJ.out.tab
+-rw-r--r-- 1  97M Apr 23 13:47 SE_Aligned.out.sam
+-rw-r--r-- 1 1.8K Apr 23 13:47 SE_Log.final.out
+-rw-r--r-- 1  19K Apr 23 13:47 SE_Log.out
+-rw-r--r-- 1  246 Apr 23 13:47 SE_Log.progress.out
+-rw-r--r-- 1 1.3M Apr 23 13:47 SE_ReadsPerGene.out.tab
+-rw-r--r-- 1 243K Apr 23 13:47 SE_SJ.out.tab
+drwx------ 2    2 Apr 23 13:47 SE__STARtmp
+-rw-r--r-- 1    0 Apr 20 15:24 Sample_1.e
+-rw-r--r-- 1 2.0K Apr 20 16:14 Sample_1.o
+-rw-r--r-- 1  637 Apr 23 13:32 cmd
+drwxr-xr-x 2   15 Apr 20 15:58 preprocess
+lrwxrwxrwx 1   18 Apr 20 16:14 read_1 -> set1.fq.matched.fq
+lrwxrwxrwx 1   17 Apr 20 16:14 read_1.1 -> set1.fq.nomate.fq
+lrwxrwxrwx 1   18 Apr 20 16:14 read_2 -> set2.fq.matched.fq
+lrwxrwxrwx 1   17 Apr 20 16:14 read_2.1 -> set2.fq.nomate.fq
+lrwxrwxrwx 1   18 Apr 20 15:58 set1.fq -> preprocess/set1.fq
+-rw-r--r-- 1 7.0G Apr 20 16:13 set1.fq.matched.fq
+-rw-r--r-- 1  81M Apr 20 16:13 set1.fq.nomate.fq
+lrwxrwxrwx 1   51 Apr 20 15:00 set1_00.fq -> ../../data/current/Sample_1/C_31_34_S1_R1_001.fastq
+lrwxrwxrwx 1   18 Apr 20 15:58 set2.fq -> preprocess/set2.fq
+-rw-r--r-- 1 7.0G Apr 20 16:13 set2.fq.matched.fq
+-rw-r--r-- 1  66M Apr 20 16:13 set2.fq.nomate.fq
+lrwxrwxrwx 1   51 Apr 20 15:00 set2_00.fq -> ../../data/current/Sample_1/C_31_34_S1_R2_001.fastq
+-rw-r--r-- 1  316 Apr 23 13:47 slurm-75392.out
+}}}
+
+Note the PE_* and SE_* files. These are the output files generated by STAR. The PE_* files are for the paired-end data sets, whereas the SE_* files are for the single-end data sets. If those files are not present in your output directory after the STAR jobs finish, then something went wrong with the alignment jobs. If that happens, check the Log files and *.o and *.e files in the directory.
+
+At this point you can [[MakeSummaryWikiTables#SummaryofMappingResults|make a summary wiki table]] of mapping results.
+
+Now you can do a [[DifferentialExpressionAnalysisDESeq2|differential expression analysis using DESeq2]].
+

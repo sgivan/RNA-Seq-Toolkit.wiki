@@ -2,19 +2,19 @@
 
 This part of the tutorial assumes you've followed the standard procedure of the RNA-Seq Toolkit (RST) detailed on these pages:
 
-[[SettingUpAProject|Setting Up an RNA-Seq Project]] \\
-[[CreateRefGenomeIndex|Create a Reference Genome Index]]\\
-[[PreprocessRNA-SeqData|Preprocess the RNA-Seq Data]]
+[[Setting Up an RNA-Seq Project|https://github.com/sgivan/RNA-Seq-Toolkit/wiki/1.-Setting-Up-an-RNA-Seq-Project]] \\
+[[Create a Reference Genome Index|2.-Create-a-Genome-Reference-Index]]\\
+[[Preprocess the RNA-Seq Data|3.-Preprocess-the-RNA-Seq-Data]]
 
 == Use STAR to Align the RNA-Seq Sequences 
 
-Currently, the RST uses [[https://github.com/alexdobin/STAR|STAR]] to align the RNA-Seq reads to a reference genome. If you have followed the standard RST procedure, you have already created a [[reference genome index]] and [[preprocessed the RNA-Seq data]]. We typically call the set of reads that have passed all the filtering and trimming steps is called the **QC Reads**. For Paired-End (PE) RNA-Seq data, these reads are contained within files that are named **read_1** and **read_2**. read_1 and read_2 contain the **paired** reads -- for every RNA-Seq read in read_1, its pair exists in read_2. Another set of files, **read_1.1** and **read_2.1** contains singleton reads created during the QC process when one member of a paired set of reads is removed. Both sets of files will be aligned separately to the reference genome.
+Currently, the RST uses [[https://github.com/alexdobin/STAR|STAR]] to align the RNA-Seq reads to a reference genome. If you have followed the standard RST procedure, you have already created a [[2.-Create-a-Genome-Reference-Index|reference genome index]] and [[preprocessed the RNA-Seq data|3.-Preprocess-the-RNA-Seq-Data]]. We typically call the set of reads that have passed all the filtering and trimming steps is called the **QC Reads**. For Paired-End (PE) RNA-Seq data, these reads are contained within files that are named **read_1** and **read_2**. read_1 and read_2 contain the **paired** reads -- for every RNA-Seq read in read_1, its pair exists in read_2. Another set of files, **read_1.1** and **read_2.1** contains singleton reads created during the QC process when one member of a paired set of reads is removed. Both sets of files will be aligned separately to the reference genome.
 
 === Create the index link
 
-During the [[PreprocessRNA-SeqData|preprocessing steps]], we created a symbolic link to the directory containing the bowtie index for the filter sequences. To use STAR, we must switch that link to point to the STAR index of the reference genome sequence. 
+During the [[preprocessing steps|3.-Preprocess-the-RNA-Seq-Data]], we created a symbolic link to the directory containing the bowtie index for the filter sequences. To use STAR, we must switch that link to point to the STAR index of the reference genome sequence. 
 
-{{{#!sh
+{{{
 [04/23/18 12:18:07] dayhoff align-test/$ ls -Gg big_data
 total 36
 drwxr-xr-x 3 18 Apr 20 16:14 Sample_1
@@ -39,14 +39,14 @@ lrwxrwxrwx 1 46 Apr 20 13:45 index.preprocess -> /share/ircf/dbase/genomes/Mus_m
 
 === Make sure STAR is in Your Path
 
-The STAR program may not be in your default path. The [[/computing/BioCluster2|IRCF BioCluster2]] uses the [[http://modules.sourceforge.net/|linux module system]] to manage software. The following example illustrates how to put STAR in your default PATH:
+The STAR program may not be in your default path. Your HPC cluster may use Linux [[http://modules.sourceforge.net/|Environment Modules]] to manage software. The following example illustrates how to put STAR in your default PATH using the Environment Modules system:
 
-{{{#!sh
+{{{
 [04/23/18 12:28:56] dayhoff align-test/$ which STAR
 /usr/bin/which: no STAR in (/home/sgivan/bin:/usr/local/bin:/home/sgivan/bin:/usr/local/bin:/opt/openmpi/bin:/usr/local/bin:/usr/bin)
 [04/23/18 12:29:08] dayhoff align-test/$ module avail STAR
 
----------------------- /share/apps/ircf/modulefiles ---------------------------------------------------------
+---------------------- /share/apps/modulefiles ---------------------------------------------------------
 STAR/STAR-2.5.2a STAR/STAR-2.5.4b
 [04/23/18 12:30:39] dayhoff align-test/$ module load STAR/STAR-2.5.4b
 [04/23/18 12:30:44] dayhoff align-test/$ which STAR
@@ -55,17 +55,19 @@ STAR/STAR-2.5.2a STAR/STAR-2.5.4b
 
 === Use the RST to Automate the Alignment
 
-The actual alignment of the RNA-Seq data to the reference genome is facilitated by the RST script `RNAseq_process_data.sh`. This script has several options, which you can see by running the command `RNAseq_process_data.sh -h`. However, we typically use the default values for many of the options. A typical invocation of the script for the data, above, looks like:
+The actual alignment of the RNA-Seq data to the reference genome is facilitated by the RST script {{{RNAseq_process_data.sh}}}. This script has several options, which you can see by running the command {{{RNAseq_process_data.sh -h}}}. However, we typically use the default values for many of the options. A typical invocation of the script for the data, above, looks like:
 
-`RNAseq_process_data.sh --partial --submit --threads 8 Sample_?`
+{{{
+RNAseq_process_data.sh --partial --submit --threads 8 Sample_?
+}}}
 
 The options used:
 
-`--partial` Skip the pre-processing steps and go directly to the alignment steps. We already ran the preprocessing steps [[PreprocessRNA-SeqData|earlier in the tutorial]]. \\
-`--submit` Submit the alignment jobs to the Slurm job scheduler. \\
-`--threads 8` Allocate 8 threads per job \\
+{{{--partial}}} Skip the pre-processing steps and go directly to the alignment steps. We already ran the preprocessing steps [[earlier in the tutorial|3.-Preprocess-the-RNA-Seq-Data]]. \\
+{{{--submit}}} Submit the alignment jobs to the Slurm job scheduler. \\
+{{{--threads 8}}} Allocate 8 threads per job \\
 
-If you are working with non paired-end data, add the `--seonly` flag.
+If you are working with non paired-end data, add the {{{--seonly}}} flag.
 
 The script will generate lots of output to your terminal. This is normal. It should look similar to this:
 

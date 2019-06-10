@@ -109,9 +109,10 @@ RNAseq_process_data.sh --preprocess_only --threads 4 --submit Sample_*
 #
 # no slurm
 RNAseq_process_data.sh --preprocess_only --threads 4 Sample_*
+#
+#If you are not working with paired-end data, be sure to add the '--seonly' argument to the above script invocation.
+RNAseq_process_data.sh --preprocess_only --threads 4 --seonly Sample_*
 }}}
-
-If you are not working with paired-end data, be sure to add the `--seonly` argument to the above script invocation.
 
 You should be able to see the jobs running in the job queue:
 

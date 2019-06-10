@@ -9,7 +9,7 @@ the [[STAR manual|https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.p
 
 === The Basic Options
 
-**--runThreadN** !NumberOfThreads \\
+**--runThreadN** NumberOfThreads \\
 **--runMode** genomeGenerate \\
 **--genomeDir** /path/to/genomeDir \\
 **--genomeFastaFiles** /path/to/genome/fasta1 /path/to/genome/fasta2 ... \\

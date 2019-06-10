@@ -5,10 +5,10 @@ The RNA-Seq Toolkit (RST) can be downloaded from [[github|https://github.com/sgi
 Follow the links below to learn how to use the RNA-Seq Toolkit.
 
 # [[Setting Up an RNA-Seq Project|1. Setting Up an RNA-Seq Project]]
-# [[Create a Genome Reference Index]]
-# [[Preprocess the RNA-Seq Data]]
-# [[Align the Preprocessed Data to the Reference Genome]]
-# [[Differential Expression Analysis Using DESeq2]]
+# [[Create a Genome Reference Index|2. Create a Genome Reference Index]]
+# [[Preprocess the RNA-Seq Data|3. Preprocess the RNA-Seq Data]]
+# [[Align the Preprocessed Data to the Reference Genome|4. Align the Preprocessed Data to the Reference Genome]]
+# [[Differential Expression Analysis Using DESeq2|5. Differential Expression Analysis Using DESeq2]]
 
 [[Make Wiki Tables]]
 

@@ -1,0 +1,212 @@
+= Differential Expression Analysis Using DESeq2
+
+We will do a Differential Expression Analysis (DEA) based on the [[STAR alignments of RNA-Seq data]] to a reference genome. This tutorial assumes you've followed the [[standard procedure of the RNA-Seq Toolkit]] (RST).
+
+== Set up the DEA Directory
+
+In the root project dirctory, **big_project**, create a new directory to contain the DEA. Within that directory, create symlinks to the directories containing the STAR alignment output files.
+
+{{{
+cd /path/to/big_project
+mkdir DEA
+cd DEA
+for dir in `ls -1d ../align/Sample_*`; do echo $dir; ln -sf $dir ./; done
+Sample_1
+Sample_2
+Sample_3
+Sample_4
+ls -gG
+[04/23/18 15:15:52] dayhoff DEA-test/$ ls -gG
+total 7
+lrwxrwxrwx 1  22 Apr 23 14:50 Sample_1 -> ../align-test/Sample_1
+lrwxrwxrwx 1  22 Apr 23 14:50 Sample_2 -> ../align-test/Sample_2
+lrwxrwxrwx 1  22 Apr 23 14:50 Sample_3 -> ../align-test/Sample_3
+lrwxrwxrwx 1  22 Apr 23 14:50 Sample_4 -> ../align-test/Sample_4
+}}}
+
+== Merge PE & SE Gene Counts
+
+STAR produced alignment files and gene count files for PE and SE data. We need to merge the gene count files into a single file. The RST provides a script to do that:
+
+{{{
+cd /path/to/big_project
+cd DEA
+for dir in Sample_?; do echo $dir; cd $dir; STAR_merge_gene_counts.py; cd ..; done
+# do a simple test of the files
+[04/23/18 15:20:16] dayhoff DEA-test/$ wc -l Sample_*/*_ReadsPerGene.out.tab
+   53469 Sample_1/PE_ReadsPerGene.out.tab
+   53469 Sample_1/SE_ReadsPerGene.out.tab
+   53469 Sample_1/merged_ReadsPerGene.out.tab
+   53469 Sample_2/PE_ReadsPerGene.out.tab
+   53469 Sample_2/SE_ReadsPerGene.out.tab
+   53469 Sample_2/merged_ReadsPerGene.out.tab
+   53469 Sample_3/PE_ReadsPerGene.out.tab
+   53469 Sample_3/SE_ReadsPerGene.out.tab
+   53469 Sample_3/merged_ReadsPerGene.out.tab
+   53469 Sample_4/PE_ReadsPerGene.out.tab
+   53469 Sample_4/SE_ReadsPerGene.out.tab
+   53469 Sample_4/merged_ReadsPerGene.out.tab
+  641628 total
+}}}
+
+As you can see in the above block, each directory now has 3 gene count files following the nomenclature {{{*_ReadsPerGene.out.tab}}}. The file named {{{merged_ReadsPerGene.out.tab}}} is the new file we just generated using the {{{STAR_merge_gene_counts.py}}} script. And, the simple test confirms that all the files contain the same number of lines, which is what we expect.
+
+=== Single End Data Instructions
+
+You may be working with SE-only data. If so, run the STAR_merge_gene_counts.py script with the {{{--seonly}}} option.
+
+== Create a Gene Counts file for Each Sample
+
+The default gene counts table that STAR creates has some extra information that we need to remove before we import it to DESeq2.
+
+{{{
+dayhoff DEA/$ head Sample_01/merged_ReadsPerGene.out.tab
+N_unmapped      468121  468121  468121
+N_multimapping  2583287 2583287 2583287
+N_noFeature     6218334 53087933        6472875
+N_ambiguous     1792369 9727    564263
+ENSMUSG00000028180      12337   55      12282
+ENSMUSG00000028182      53      0       53
+ENSMUSG00000028185      0       0       0
+ENSMUSG00000028184      6334    15      6361
+ENSMUSG00000028187      646     7       639
+ENSMUSG00000028186      11      1       10
+}}}
+
+The RST has a script that you can modify to meet your needs.
+
+{{{
+[04/23/18 15:33:44] dayhoff DEA-test/$ cp ~/projects/RNA-Seq-Toolkit/bin/make_gene_cnts_per_sample.sh ./
+[04/23/18 15:34:04] dayhoff DEA-test/$ ./make_gene_cnts_per_sample.sh
+Sample_1
+Sample_2
+Sample_3
+Sample_4
+[04/23/18 15:34:11] dayhoff DEA-test/$ ls -gG Sample_*/gene_cnts.txt
+-rw-r--r-- 1 1153378 Apr 23 15:34 Sample_1/gene_cnts.txt
+-rw-r--r-- 1 1152785 Apr 23 15:34 Sample_2/gene_cnts.txt
+-rw-r--r-- 1 1154790 Apr 23 15:34 Sample_3/gene_cnts.txt
+-rw-r--r-- 1 1153518 Apr 23 15:34 Sample_4/gene_cnts.txt
+[04/23/18 15:34:25] dayhoff DEA-test/$ head Sample_1/gene_cnts.txt
+EMBLID  Sample_1
+ENSMUSG00000028180      917
+ENSMUSG00000028182      6
+ENSMUSG00000028185      1
+ENSMUSG00000028184      405
+ENSMUSG00000028187      188
+ENSMUSG00000028186      0
+ENSMUSG00000028189      174
+ENSMUSG00000028188      139
+ENSMUSG00000035429      0
+# do a simple test of the files
+[04/23/18 15:35:34] dayhoff DEA-test/$ wc -l Sample_*/gene_cnts.txt
+  53466 Sample_1/gene_cnts.txt
+  53466 Sample_2/gene_cnts.txt
+  53466 Sample_3/gene_cnts.txt
+  53466 Sample_4/gene_cnts.txt
+ 213864 total
+}}}
+
+{{{make_gene_cnts_per_sample.sh}}} is a simple script that can be modified to fit your needs:
+
+{{{
+#!/bin/bash
+
+for dir in Sample_?;
+do
+    echo $dir;
+    cd $dir;
+    $(echo -e "EMBLID\t${dir}" > gene_cnts.txt)
+    $(grep -v "N_" merged_ReadsPerGene.out.tab | cut -f 1,2 >> gene_cnts.txt)
+    cd ..
+
+done
+}}}
+
+Really, the only line that may require modification is {{{$(echo -e "EMBLID\t${dir}" > gene_cnts.txt)}}}. In this case, we are using EMBL gene ID's. You may want to create a different header based on the specific source of gene ID's.
+
+== Create a Gene Counts Matrix
+
+We must now create a single file containing all the gene counts data for each sample. The RST includes a script that you can modify to fit your needs.
+
+{{{
+cd /path/to/big_project
+cd DEA
+cp /path/to/RST/bin/join_gene_cnts.sh ./
+# edit script to fit my sample diretories
+[04/23/18 15:44:05] dayhoff DEA-test/$ ./join_gene_cnts.sh
+Sample_2/gene_cnts.txt
+Sample_3/gene_cnts.txt
+Sample_4/gene_cnts.txt
+[04/23/18 15:44:09] dayhoff DEA-test/$ ls -lGg
+total 688
+-rw-r--r-- 1 1566945 Apr 23 15:44 C_v_E.txt
+lrwxrwxrwx 1      22 Apr 23 14:50 Sample_1 -> ../align-test/Sample_1
+lrwxrwxrwx 1      22 Apr 23 14:50 Sample_2 -> ../align-test/Sample_2
+lrwxrwxrwx 1      22 Apr 23 14:50 Sample_3 -> ../align-test/Sample_3
+lrwxrwxrwx 1      22 Apr 23 14:50 Sample_4 -> ../align-test/Sample_4
+-rw-r--r-- 1     174 Apr 23 14:51 cmd
+-rwxr-xr-x 1     354 Apr 23 15:40 join_gene_cnts.sh
+-rwxr-xr-x 1     207 Apr 23 15:34 make_gene_cnts_per_sample.sh
+[04/23/18 15:44:21] dayhoff DEA-test/$ wc -l C_v_E.txt
+53466 C_v_E.txt
+[04/23/18 15:44:29] dayhoff DEA-test/$ head C_v_E.txt
+EMBLID Sample_1 Sample_2 Sample_3 Sample_4
+ENSMUSG00000028180 917 867 984 873
+ENSMUSG00000028182 6 18 7 6
+ENSMUSG00000028185 1 1 0 0
+ENSMUSG00000028184 405 383 537 377
+ENSMUSG00000028187 188 180 236 237
+ENSMUSG00000028186 0 2 1 1
+ENSMUSG00000028189 174 153 194 170
+ENSMUSG00000028188 139 162 137 134
+ENSMUSG00000035429 0 0 0 0
+}}}
+
+join_gene_cnts.sh looks like this:
+
+{{{
+#!/bin/bash
+
+cp Sample_1/gene_cnts.txt joined.txt
+for file in `ls -v Sample_2/gene_cnts.txt`; do echo $file; join --header joined.txt $file > joined2.txt; mv joined2.txt joined.txt; done
+for file in `ls -v Sample_{3..4}/gene_cnts.txt`; do echo $file; join --header joined.txt $file > joined2.txt; mv joined2.txt joined.txt; done
+mv joined.txt C_v_E.txt
+}}}
+
+You should modify the blocks of directories that contain control vs experimental samples. In the above example, {{{Sample_1}}} and {{{Sample_2}}} are the controls and {{{Sample_3}}} and {{{Sample_4}}} are the experimentals. The {{{-v}}} argument to {{{ls}}} is essential and should not be ommitted.
+
+== Run DESeq2
+
+To run the Differential Expression analysis, we will use [[DESeq2|https://bioconductor.org/packages/release/bioc/html/DESeq2.html]]. Before running the analysis, make sure that your R environment has the following list of dependencies installed. If something is missing, download and install it before running the script.
+
+1) [[DESeq2|https://bioconductor.org/packages/release/bioc/html/DESeq2.html]] \\
+2) [[edgeR|https://bioconductor.org/packages/release/bioc/html/edgeR.html]] \\
+3) [[ggplot2|https://cran.r-project.org/web/packages/ggplot2/index.html]] \\
+4) [[dplyr|https://cran.r-project.org/web/packages/dplyr/index.html]] \\
+5) [[org.Mm.eg.db|https://www.bioconductor.org/packages/release/data/annotation/html/org.Mm.eg.db.html]], or the equivalent annotation library for your reference genome. If you use a different annotation library, modify the appropriate lines in the Rscript. \\
+
+The RST includes a script that will generate the Rscript file to run. The script has some options that you should tailor to your specific situation.
+
+{{{create_DESeq2_cmd_sbatch_file.py --numberOfControls=2 --numberOfExperimentals=2 --datafile C_v_E.txt --prefix big_project > DESeq.R}}}
+
+Although this is a fully-functional Rscript on its own, the file can also be submitted to the Slurm job scheduler.
+
+{{{sbatch DESeq.R}}}
+
+After the job finishes, you should see a number of files with the prefix you specified, above.
+
+{{{
+-rw-r--r-- 1    3212 Apr 23 16:05 big_project_75400.e
+-rw-r--r-- 1     104 Apr 23 16:05 big_project_75400.o
+-rw-r--r-- 1 3260071 Apr 23 16:05 big_project_DESeq2_DE_results.txt
+-rw-r--r-- 1  262180 Apr 23 16:05 big_project_DESeq2_count_matrix.txt
+-rw-r--r-- 1    4887 Apr 23 16:05 big_project_PCA.pdf
+-rw-r--r-- 1   41791 Apr 23 16:05 big_project_PCA.svg
+-rw-r--r-- 1 9994889 Apr 23 16:05 big_project_RData
+-rw-r--r-- 1   84808 Apr 23 16:05 big_project_Volcano.pdf
+-rw-r--r-- 1 6311430 Apr 23 16:05 big_project_Volcano.svg
+}}}
+
+The PCA and Volcano plots are summary figures and the *_DE_results.txt file is a tab-delimited spreadsheet that contains the results of the DEA and can be imported into Microsoft Excel or [[LibreOffice Calc|https://libreoffice.org]].
+

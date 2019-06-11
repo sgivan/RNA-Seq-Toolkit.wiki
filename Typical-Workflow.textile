@@ -1,6 +1,6 @@
 h1. Typical RNA-Seq-Toolkit Workflow
 
-p. Note that this workflow is out of date. We are working on updating these pages, but please contact us directly if you have any questions.
+p. Note that this workflow is out of date. Please see "the updated documentation":../0.-How-to-Use-the-RNA-Seq-Toolkit.
 
 h2. Prelude
 

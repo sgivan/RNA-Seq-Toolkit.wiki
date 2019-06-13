@@ -81,3 +81,5 @@ STAR --runThreadN 10 \
 --sjdbOverhang 149
 
 }}}
+
+Now you can move onto the [[preprocessing steps|3.-Preprocess-the-RNA-Seq-Data]].

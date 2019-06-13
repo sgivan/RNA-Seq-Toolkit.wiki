@@ -1,3 +1,7 @@
+= No Longer Preprocess RNA-Seq Data
+
+Many modern short-read aligners, such as STAR, are more tolerant of low-quality bases and repeat elements. Thus, we no longer recommend subjecting input data sets to these extensive preprocessing steps. So, the current protocol is to run the {{{setup.sh}}} script and move on to [[]].
+
 = Preprocess the RNA-Seq Data
 
 An important step of doing and RNA-Seq analysis is to ensure that you are working with the highest-quality data possible. This increases our confidence in the results and increases our ability to accurately gauge the success of subsequent steps. For example, subsequent to mapping the RNA-Seq reads to a reference genome, an important parameter is the Mapping Efficiency (ME). ME is the percentage of RNA-Seq reads that can actually be mapped to the reference genome. Having a lot of reads with low-quality base calls can lead to artificially low ME. So, removing the low quality reads can fix this problem.

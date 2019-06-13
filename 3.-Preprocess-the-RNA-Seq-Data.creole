@@ -1,6 +1,55 @@
 = No Longer Preprocess RNA-Seq Data
 
-Many modern short-read aligners, such as STAR, are more tolerant of low-quality bases and repeat elements. Thus, we no longer recommend subjecting input data sets to these extensive preprocessing steps. So, the current protocol is to run the {{{setup.sh}}} script and move on to [[4.-Align-the-RNA-Seq-Data-to-the-Reference-Genome]].
+Many modern short-read aligners, such as STAR, are much more tolerant of low-quality bases in the input data and repeat elements in reference genomes. Thus, we no longer recommend subjecting input data sets to the extensive preprocessing steps we've used in the past. The current protocol is much shorter.
+
+== Set Up the Analysis Directories
+
+We need to create a separate directory for each sample replicate. These should be named the same as the [[input data directories|Setting Up and RNA-Seq Project]]. If you've followed the instructions so far, the data input fastq files should be contained within directories named {{{data/current/Sample_*}}}. If so, you can run the {{{setup.sh}}} script included with the RNA-Seq Toolkit (RST) to create the new directories you need within the **align** directory.
+
+{{{
+mkdir align
+cd align
+ln -s /path/to/directory/containing/STAR/index/directory ./index
+# now create a new directory for each sample replicate
+setup.sh
+# see what's happened
+ls -g -G
+total 10
+drwxr-xr-x 2  6 Apr 20 15:00 Sample_1
+drwxr-xr-x 2  6 Apr 20 15:00 Sample_10
+drwxr-xr-x 2  6 Apr 20 15:00 Sample_11
+drwxr-xr-x 2  6 Apr 20 15:00 Sample_12
+drwxr-xr-x 2  6 Apr 20 15:00 Sample_13
+drwxr-xr-x 2  6 Apr 20 15:00 Sample_14
+drwxr-xr-x 2  6 Apr 20 15:00 Sample_15
+drwxr-xr-x 2  6 Apr 20 15:01 Sample_2
+drwxr-xr-x 2  6 Apr 20 15:01 Sample_3
+drwxr-xr-x 2  6 Apr 20 15:01 Sample_4
+drwxr-xr-x 2  6 Apr 20 15:01 Sample_5
+drwxr-xr-x 2  6 Apr 20 15:01 Sample_6
+drwxr-xr-x 2  6 Apr 20 15:01 Sample_7
+drwxr-xr-x 2  6 Apr 20 15:01 Sample_8
+drwxr-xr-x 2  6 Apr 20 15:01 Sample_9
+lrwxrwxrwx 1 45 Apr 20 13:46 index -> /path/to/directory/containing/STAR/index/directory
+# see contents of one of the directories
+[04/20/18 15:05:50] dayhoff align-test/$ ls -g -G Sample_1/
+total 2
+lrwxrwxrwx 1 10 Apr 20 15:00 set1.fq -> set1_00.fq
+lrwxrwxrwx 1 51 Apr 20 15:00 set1_00.fq -> ../../data/current/Sample_1/C_31_34_S1_R1_001.fastq
+lrwxrwxrwx 1 10 Apr 20 15:00 set2.fq -> set2_00.fq
+lrwxrwxrwx 1 51 Apr 20 15:00 set2_00.fq -> ../../data/current/Sample_1/C_31_34_S1_R2_001.fastq
+#
+}}}
+
+=== Modification for Single-End Sequencing Data
+
+If you are not using Paired-End sequencing data, you will need to delete the set2 symbolic links from the Sample_* directories. This is easily accomplished with a single command:
+
+{{{
+rm Sample_*/set2*
+}}}
+
+
 
 = Preprocess the RNA-Seq Data
 

@@ -101,3 +101,5 @@ big_project
       ... <Sample_03 - Sample_15 directories set up in a similar fashion>
 ----original_files -> /path/to/raw/fastq/files
 }}}
+
+Now you can move onto [[creating the index of the reference genome|2.-Create-a-Genome-Reference-Index]].

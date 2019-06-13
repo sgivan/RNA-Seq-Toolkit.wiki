@@ -177,4 +177,4 @@ lrwxrwxrwx 1   16 Apr 20 15:58 set2.fq -> set2_qt_qf_sf.fq
 
 At this point, you can [[Quality Control Metrics|generate a TracWiki table of quality control metrics]]. See also [[Make Summary Wiki Tables|here]].
 
-You are now ready to [[Align QCReads To Ref Genome|align the Quality-Controlled & Cleaned reads to the reference genome]].
+You are now ready to [[Align QCReads To Ref Genome|4.-Align-the-Preprocessed-Data-to-the-Reference-Genome]].

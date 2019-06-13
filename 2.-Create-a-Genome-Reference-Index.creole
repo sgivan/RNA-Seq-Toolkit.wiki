@@ -63,18 +63,21 @@ STAR --runThreadN 10 \
 --sjdbOverhang 149
 }}}
 
-Or, in an sbatch file:
+Or, in an pbs batch file:
 
 {{{
-#!/bin/bash
+#PBS -q fastone
+#PBS -l nodes=1:ppn=10
+#
+# many systems use Environment Modules
+# here, the "genomics" module puts STAR in your path
+module load genomics
+#
+STAR --runThreadN 10 \
+--runMode genomeGenerate \
+--genomeDir /home/scott.givan/projects/RST/genome/STAR \
+--genomeFastaFiles /home/scott.givan/projects/RST/genome/TAIR10_Chr.all.fasta \
+--sjdbGTFfile /home/scott.givan/projects/RST/genome/Araport11_GFF3_genes_transposons.201606.gtf \
+--sjdbOverhang 149
 
-#SBATCH -J STARndx150
-#SBATCH --ntasks 1
-#SBATCH --cpus-per-task 10
-#SBATCH --mem 100G
-#SBATCH -o %J.o
-#SBATCH -e %J.e
-
-STAR --runThreadN 10 --runMode genomeGenerate --genomeDir /share/ircf/projects/Middleton_SAG/s_2/index_STAR/index.Overhang150 \
- --genomeFastaFiles refseq.fa --sjdbGTFfile annot.gtf --sjdbOverhang 150
 }}}

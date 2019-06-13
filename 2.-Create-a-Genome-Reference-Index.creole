@@ -52,9 +52,16 @@ well as the ideal value.
 
 === Typical Invocation
 
-A typical invocation of STAR genomeGenerate for 151nt Illumina reads is:
+A typical invocation of STAR genomeGenerate for 150nt Illumina reads is:
 
-{{{STAR   --runMode genomeGenerate   --runThreadN 10   --genomeDir /share/ircf/projects/index_STAR/index.Overhang150   --genomeFastaFiles refseq.fa --sjdbGTFfile annot.gtf   --sjdbOverhang 150}}}
+{{{
+STAR --runThreadN 10 \
+--runMode genomeGenerate \
+--genomeDir /home/scott.givan/projects/RST/genome/STAR \
+--genomeFastaFiles /home/scott.givan/projects/RST/genome/TAIR10_Chr.all.fasta \
+--sjdbGTFfile /home/scott.givan/projects/RST/genome/Araport11_GFF3_genes_transposons.201606.gtf \
+--sjdbOverhang 149
+}}}
 
 Or, in an sbatch file:
 

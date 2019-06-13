@@ -1,6 +1,6 @@
 = No Longer Preprocess RNA-Seq Data
 
-Many modern short-read aligners, such as STAR, are more tolerant of low-quality bases and repeat elements. Thus, we no longer recommend subjecting input data sets to these extensive preprocessing steps. So, the current protocol is to run the {{{setup.sh}}} script and move on to [[]].
+Many modern short-read aligners, such as STAR, are more tolerant of low-quality bases and repeat elements. Thus, we no longer recommend subjecting input data sets to these extensive preprocessing steps. So, the current protocol is to run the {{{setup.sh}}} script and move on to [[4.-Align-the-RNA-Seq-Data-to-the-Reference-Genome]].
 
 = Preprocess the RNA-Seq Data
 

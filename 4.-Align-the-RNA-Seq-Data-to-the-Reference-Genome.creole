@@ -34,7 +34,7 @@ lrwxrwxrwx 1 11 Apr 23 12:25 index -> ../../genome/STAR
 
 === Make sure STAR is in Your Path
 
-The STAR program may not be in your default path. Your HPC cluster may use Linux [[http://modules.sourceforge.net/|Environment Modules]] to manage software. The following example illustrates how to put STAR in your default PATH using the Environment Modules system:
+The STAR program may not be in your default path. Your HPC cluster may use Linux [[Environment Modules|http://modules.sourceforge.net/]] to manage software. The following example illustrates how to put STAR in your default PATH using the Environment Modules system:
 
 {{{
 [04/23/18 12:28:56] dayhoff align-test/$ which STAR

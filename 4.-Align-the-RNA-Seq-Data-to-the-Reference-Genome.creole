@@ -8,7 +8,7 @@ This part of the tutorial assumes you've followed the standard procedure of the 
 
 == Use STAR to Align the RNA-Seq Sequences 
 
-Currently, the RST uses [[https://github.com/alexdobin/STAR|STAR]] to align the RNA-Seq reads to a reference genome. If you have followed the standard RST procedure, you have already created a [[2.-Create-a-Genome-Reference-Index|reference genome index]] and [[preprocessed the RNA-Seq data|3.-Preprocess-the-RNA-Seq-Data]]. We typically call the set of reads that have passed all the filtering and trimming steps is called the **QC Reads**. For Paired-End (PE) RNA-Seq data, these reads are contained within files that are named **read_1** and **read_2**. read_1 and read_2 contain the **paired** reads -- for every RNA-Seq read in read_1, its pair exists in read_2. Another set of files, **read_1.1** and **read_2.1** contains singleton reads created during the QC process when one member of a paired set of reads is removed. Both sets of files will be aligned separately to the reference genome.
+Currently, the RST uses [[https://github.com/alexdobin/STAR|STAR]] to align the RNA-Seq reads to a reference genome. If you have followed the standard RST procedure, you have already created a [[2.-Create-a-Genome-Reference-Index|reference genome index]] and [[preprocessed the RNA-Seq data|3.-Preprocess-the-RNA-Seq-Data]]. You are now ready to align the RNA-Seq reads to the reference genome using the STAR aligner. For Paired-End (PE) RNA-Seq data, these reads are contained within files that are referred to by symlinks **read_1** and **read_2** within each **Sample_~*** directory.
 
 === Create the index link
 

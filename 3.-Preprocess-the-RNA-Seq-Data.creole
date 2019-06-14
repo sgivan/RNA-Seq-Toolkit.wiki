@@ -1,6 +1,6 @@
 = No Longer Preprocess RNA-Seq Data
 
-Many modern short-read aligners, such as STAR, are tolerant of low-quality bases in the input data and repeat elements in reference genomes. Thus, we no longer recommend subjecting input data sets to the extensive preprocessing steps we've used in the past. The current protocol is much shorter.
+Many modern short-read aligners, such as STAR, are tolerant of low-quality bases in the input data and repeat elements in reference genomes. Thus, we no longer typically subject input data sets to the extensive preprocessing steps we've used in the past. However, you must still trim the sequencing adapters from the input RNA-Seq reads.
 
 == Set Up the Analysis Directories
 

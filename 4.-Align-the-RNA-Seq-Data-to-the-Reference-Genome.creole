@@ -12,29 +12,24 @@ Currently, the RST uses [[https://github.com/alexdobin/STAR|STAR]] to align the 
 
 === Create the index link
 
-During the [[preprocessing steps|3.-Preprocess-the-RNA-Seq-Data]], we created a symbolic link to the directory containing the bowtie index for the filter sequences. To use STAR, we must switch that link to point to the STAR index of the reference genome sequence. 
+Within the **align** directory, we need to create a symbolic link to the directory containing the STAR index for the reference genome sequence. 
 
 {{{
-[04/23/18 12:18:07] dayhoff align-test/$ ls -Gg big_data
+[04/23/18 12:18:07] dayhoff align-test/$ ls -Gg align
 total 36
 drwxr-xr-x 3 18 Apr 20 16:14 Sample_1
 drwxr-xr-x 3 18 Apr 20 16:21 Sample_2
 drwxr-xr-x 3 18 Apr 20 16:29 Sample_3
 drwxr-xr-x 3 18 Apr 20 16:12 Sample_4
-lrwxrwxrwx 1 16 Apr 20 15:23 index -> index.preprocess
-lrwxrwxrwx 1 45 Apr 20 13:46 index.align -> /share/ircf/projects/Middleton_SAG/STARindex/
-lrwxrwxrwx 1 46 Apr 20 13:45 index.preprocess -> /share/ircf/dbase/genomes/Mus_musculus/current
-[04/23/18 12:24:54] dayhoff align-test/$ rm index
-[04/23/18 12:25:13] dayhoff align-test/$ ln -s index.align index
-[04/23/18 12:25:20] dayhoff align-test/$ ls -Gg big_data
+[04/23/18 12:24:54] dayhoff align-test/$ cd align
+[04/23/18 12:25:13] dayhoff align-test/$ ln -s index ../../genome/STAR
+[04/23/18 12:25:20] dayhoff align-test/$ ls -Gg 
 total 36
 drwxr-xr-x 3 18 Apr 20 16:14 Sample_1
 drwxr-xr-x 3 18 Apr 20 16:21 Sample_2
 drwxr-xr-x 3 18 Apr 20 16:29 Sample_3
 drwxr-xr-x 3 18 Apr 20 16:12 Sample_4
-lrwxrwxrwx 1 11 Apr 23 12:25 index -> index.align
-lrwxrwxrwx 1 45 Apr 20 13:46 index.align -> /share/ircf/projects/Middleton_SAG/STARindex/
-lrwxrwxrwx 1 46 Apr 20 13:45 index.preprocess -> /share/ircf/dbase/genomes/Mus_musculus/current
+lrwxrwxrwx 1 11 Apr 23 12:25 index -> ../../genome/STAR
 }}}
 
 === Make sure STAR is in Your Path

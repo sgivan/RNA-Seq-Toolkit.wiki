@@ -56,5 +56,5 @@ There are a series of interconnected symbolic links. Moving forward, the most im
 
 At this point, you can [[Quality Control Metrics|generate a TracWiki table of quality control metrics]]. See also [[Make Summary Wiki Tables|here]].
 
-You are now ready to [[Align QCReads To Ref Genome|4.-Align-the-Preprocessed-Data-to-the-Reference-Genome]].
+You are now ready to [[Align QCReads To Ref Genome|4.-Align-the-RNA-Seq-Data-to-the-Reference-Genome]].
 

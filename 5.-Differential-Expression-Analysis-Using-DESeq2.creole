@@ -24,37 +24,6 @@ lrwxrwxrwx 1  22 Apr 23 14:50 Sample_3 -> ../align-test/Sample_3
 lrwxrwxrwx 1  22 Apr 23 14:50 Sample_4 -> ../align-test/Sample_4
 }}}
 
-== Merge PE & SE Gene Counts
-
-STAR produced alignment files and gene count files for PE and SE data. We need to merge the gene count files into a single file. The RST provides a script to do that:
-
-{{{
-cd /path/to/big_project
-cd DEA
-for dir in Sample_?; do echo $dir; cd $dir; STAR_merge_gene_counts.py; cd ..; done
-# do a simple test of the files
-[04/23/18 15:20:16] dayhoff DEA-test/$ wc -l Sample_*/*_ReadsPerGene.out.tab
-   53469 Sample_1/PE_ReadsPerGene.out.tab
-   53469 Sample_1/SE_ReadsPerGene.out.tab
-   53469 Sample_1/merged_ReadsPerGene.out.tab
-   53469 Sample_2/PE_ReadsPerGene.out.tab
-   53469 Sample_2/SE_ReadsPerGene.out.tab
-   53469 Sample_2/merged_ReadsPerGene.out.tab
-   53469 Sample_3/PE_ReadsPerGene.out.tab
-   53469 Sample_3/SE_ReadsPerGene.out.tab
-   53469 Sample_3/merged_ReadsPerGene.out.tab
-   53469 Sample_4/PE_ReadsPerGene.out.tab
-   53469 Sample_4/SE_ReadsPerGene.out.tab
-   53469 Sample_4/merged_ReadsPerGene.out.tab
-  641628 total
-}}}
-
-As you can see in the above block, each directory now has 3 gene count files following the nomenclature {{{*_ReadsPerGene.out.tab}}}. The file named {{{merged_ReadsPerGene.out.tab}}} is the new file we just generated using the {{{STAR_merge_gene_counts.py}}} script. And, the simple test confirms that all the files contain the same number of lines, which is what we expect.
-
-=== Single End Data Instructions
-
-You may be working with SE-only data. If so, run the STAR_merge_gene_counts.py script with the {{{--seonly}}} option.
-
 == Create a Gene Counts file for Each Sample
 
 The default gene counts table that STAR creates has some extra information that we need to remove before we import it to DESeq2.
@@ -88,7 +57,7 @@ Sample_4
 -rw-r--r-- 1 1154790 Apr 23 15:34 Sample_3/gene_cnts.txt
 -rw-r--r-- 1 1153518 Apr 23 15:34 Sample_4/gene_cnts.txt
 [04/23/18 15:34:25] dayhoff DEA-test/$ head Sample_1/gene_cnts.txt
-EMBLID  Sample_1
+GENEID  Sample_1
 ENSMUSG00000028180      917
 ENSMUSG00000028182      6
 ENSMUSG00000028185      1
@@ -116,8 +85,8 @@ for dir in Sample_?;
 do
     echo $dir;
     cd $dir;
-    $(echo -e "EMBLID\t${dir}" > gene_cnts.txt)
-    $(grep -v "N_" merged_ReadsPerGene.out.tab | cut -f 1,2 >> gene_cnts.txt)
+    $(echo -e "GENEID\t${dir}" > gene_cnts.txt)
+    $(grep -v "N_" *_ReadsPerGene.out.tab | cut -f 1,2 >> gene_cnts.txt)
     cd ..
 
 done

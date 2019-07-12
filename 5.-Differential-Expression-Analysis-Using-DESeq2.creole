@@ -92,8 +92,6 @@ do
 done
 }}}
 
-Really, the only line that may require modification is {{{$(echo -e "EMBLID\t${dir}" > gene_cnts.txt)}}}. In this case, we are using EMBL gene ID's. You may want to create a different header based on the specific source of gene ID's.
-
 == Create a Gene Counts Matrix
 
 We must now create a single file containing all the gene counts data for each sample. The RST includes a script that you can modify to fit your needs.

@@ -147,19 +147,26 @@ You should modify the blocks of directories that contain control vs experimental
 
 To run the Differential Expression analysis, we will use [[DESeq2|https://bioconductor.org/packages/release/bioc/html/DESeq2.html]]. Before running the analysis, make sure that your R environment has the following list of dependencies installed. If something is missing, download and install it before running the script.
 
-1) [[DESeq2|https://bioconductor.org/packages/release/bioc/html/DESeq2.html]] \\
-2) [[edgeR|https://bioconductor.org/packages/release/bioc/html/edgeR.html]] \\
-3) [[ggplot2|https://cran.r-project.org/web/packages/ggplot2/index.html]] \\
-4) [[dplyr|https://cran.r-project.org/web/packages/dplyr/index.html]] \\
-5) [[org.Mm.eg.db|https://www.bioconductor.org/packages/release/data/annotation/html/org.Mm.eg.db.html]], or the equivalent annotation library for your reference genome. If you use a different annotation library, modify the appropriate lines in the Rscript. \\
+# [[DESeq2|https://bioconductor.org/packages/release/bioc/html/DESeq2.html]] 
+# [[edgeR|https://bioconductor.org/packages/release/bioc/html/edgeR.html]]
+# [[ggplot2|https://cran.r-project.org/web/packages/ggplot2/index.html]]
+# [[dplyr|https://cran.r-project.org/web/packages/dplyr/index.html]]
+# [[org.Mm.eg.db|https://www.bioconductor.org/packages/release/data/annotation/html/org.Mm.eg.db.html]], or the equivalent annotation library for your reference genome. If you use a different annotation library, use the appropriate option flags (ie, {{{--org}}}, {{{--dbkey}}}, {{{--gProfilerkey}}}).
+# [[gprofiler2|https://biit.cs.ut.ee/gprofiler/page/r]]
+# [[vegan|https://rdrr.io/rforge/vegan/]]
+# [[pheatmap|https://rdrr.io/cran/pheatmap/]]
 
-The RST includes a script that will generate the Rscript file to run. The script has some options that you should tailor to your specific situation.
 
-{{{create_DESeq2_cmd_sbatch_file.py --numberOfControls=2 --numberOfExperimentals=2 --datafile C_v_E.txt --prefix big_project > DESeq.R}}}
+The RST includes a script that will generate the Rscript file to run. The script has some options that you should tailor to your specific situation. Use the {{{--help}}} flag to see all of the options.
+
+{{{
+create_DESeq2_cmd_sbatch_file.py --numberOfControls=2 --numberOfExperimentals=2 --datafile C_v_E.txt --prefix big_project > DESeq.R
+chmod +x DESeq.R
+}}}
 
 Although this is a fully-functional Rscript on its own, the file can also be submitted to the Slurm job scheduler.
 
-{{{sbatch DESeq.R}}}
+{{{qsub DESeq.R}}}
 
 After the job finishes, you should see a number of files with the prefix you specified, above.
 

@@ -4,7 +4,7 @@ Many modern short-read aligners, such as STAR, are tolerant of low-quality bases
 
 == Set Up the Analysis Directories
 
-We need to create a separate directory for each sample replicate. These should be named the same as the [[input data directories|Setting Up and RNA-Seq Project]]. If you've followed the instructions so far, the data input fastq files should be contained within directories named {{{data/current/Sample_*}}}. If so, you can run the {{{setup.sh}}} script included with the RNA-Seq Toolkit (RST) to create the new directories you need within the **align** directory.
+We need to create a separate directory for each sample replicate. These should be named the same as the [[input data directories|Setting Up and RNA-Seq Project]]. If you've followed the instructions so far, the data input fastq files should be contained within directories named {{{data/current/Sample_*}}}. If so, you can run the command {{{setup.sh ../data/current/}}} script included with the RNA-Seq Toolkit (RST) to create the new directories you need within the **align** directory.
 
 {{{
 mkdir align
